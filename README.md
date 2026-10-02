@@ -1,0 +1,52 @@
+# Shohruh Yovbosarov — Portfolio
+
+A responsive, static portfolio built with React, TypeScript, Vite, Tailwind CSS and Lucide React. All portfolio content is local frontend data. No backend, API calls, authentication or database.
+
+## Run locally
+
+Use Node.js 22.12+ (Node.js 24 is supported).
+
+```sh
+npm install
+npm run dev
+```
+
+Open the address printed by Vite, normally http://127.0.0.1:5173.
+
+On Windows, if PowerShell blocks `npm.ps1`, use `npm.cmd install` and `npm.cmd run dev` or use Command Prompt. No execution-policy change is needed.
+
+## Edit content
+
+- `src/data/profile.ts`: bio, social links, achievements, areas of interest and contact copy.
+- `src/data/projects.ts`: project descriptions, features, technologies, categories and links.
+- `src/data/skills.ts`: skill groups.
+- `src/data/journey.ts`: timeline entries and ambitions.
+- `src/styles.css`: design tokens, component styles and responsive layouts.
+
+Project previews are original CSS/SVG interface studies, not screenshots of deployed products. Concepts are explicitly labeled. Add verified `githubUrl` and `liveUrl` fields to projects to enable their links. Unprovided links remain unavailable; they never point to fake destinations. The general GitHub profile link works independently.
+
+The contact form validates inputs locally and shows a demo notification. It does not send, store or transmit messages. Visitors can contact Shohruh through the provided social links.
+
+## Production build
+
+```sh
+npm run build
+npm run preview
+```
+
+`dist/` is the complete static site. Fonts and visuals are bundled locally, with no external asset dependencies.
+
+- **Vercel:** select the Vite preset, build command `npm run build`, output directory `dist`.
+- **Netlify:** build command `npm run build`, publish directory `dist`.
+- **GitHub Pages:** build and publish the contents of `dist` using the Pages Actions workflow or your preferred deployment method. Relative asset paths (`base: './'`) support a repository subdirectory. No SPA rewrite is required because navigation uses in-page anchors.
+
+## Browser checks
+
+```sh
+npx playwright install chromium
+npm run test:e2e
+```
+
+Playwright starts a local Vite dev server and checks project filtering, project modal keyboard behavior, the demo form, mobile navigation, reduced motion and responsive overflow. Axe checks the page and project dialog for WCAG A/AA accessibility issues on desktop and mobile. Automated checks complement manual screenshot review; they do not prove complete accessibility compliance.
+
+Run `npm run format` to format the editable source files with Prettier.
