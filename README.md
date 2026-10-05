@@ -2,6 +2,8 @@
 
 A responsive, static portfolio built with React, TypeScript, Vite, Tailwind CSS and Lucide React. All portfolio content is local frontend data. No backend, API calls, authentication or database.
 
+The Cinematic AI design uses a brighter midnight-blue palette and a locally generated Three.js chrome torus. The 3D scene loads separately from the main page and includes pointer response, slow rotation, orbiting particles and scroll-driven scaling. Rendering pauses offscreen or in a hidden tab; mobile devices use fewer strands and particles and a capped pixel ratio. Reduced-motion preferences stop animation, and an SVG illustration is shown if WebGL is unavailable. Cards have pointer lighting and subtle tilt, hero buttons have magnetic motion, and a slim bar tracks scroll progress.
+
 ## Run locally
 
 Use Node.js 22.12+ (Node.js 24 is supported).

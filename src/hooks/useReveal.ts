@@ -22,6 +22,12 @@ export default function useReveal() {
           if (element.getBoundingClientRect().top < window.innerHeight)
             element.classList.add('is-visible')
           else {
+            const siblings = element.parentElement?.querySelectorAll('.reveal')
+            const index = siblings ? Array.from(siblings).indexOf(element) : 0
+            ;(element as HTMLElement).style.setProperty(
+              '--reveal-delay',
+              `${(index % 3) * 90}ms`,
+            )
             element.classList.add('will-reveal')
             observer.observe(element)
           }

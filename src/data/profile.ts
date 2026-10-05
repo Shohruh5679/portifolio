@@ -75,9 +75,9 @@ export const profile = {
 
 export const navigation = [
   'Home',
+  'Projects',
   'About',
   'Skills',
-  'Projects',
   'Journey',
   'Contact',
 ]

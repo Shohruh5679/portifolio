@@ -27,7 +27,7 @@ test('renders all content without runtime errors or horizontal overflow', async 
   page.on('pageerror', (error) => errors.push(error.message))
   await page.reload()
   await expect(
-    page.getByRole('heading', { name: /Building the future with AI & Code/ }),
+    page.getByRole('heading', { name: 'Engineering intelligence.' }),
   ).toBeVisible()
   await expect(page.locator('.project-card')).toHaveCount(6)
   await expect(page.locator('.skill-card')).toHaveCount(4)
