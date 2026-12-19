@@ -1,142 +1,160 @@
-export type ProjectCategory = 'Full-Stack' | 'AI / ML' | 'Telegram'
-export type ProjectVisual =
-  'pos' | 'sofra' | 'teacher' | 'lab' | 'telegram' | 'business'
+import {
+  Bot, BrainCircuit, BriefcaseBusiness, Building2, CarFront,
+  GraduationCap, MapPinned, Utensils, CloudSun, Globe2, Layers3
+} from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
 
-export interface Project {
+export type Project = {
   id: string
   title: string
-  eyebrow: string
+  category: string
+  filter: 'Backend' | 'Mobile' | 'AI / ML' | 'Telegram'
   description: string
-  category: ProjectCategory
-  technologies: string[]
-  features: string[]
-  visual: ProjectVisual
-  status: 'Project' | 'Experiments' | 'Concept'
-  githubUrl?: string
-  liveUrl?: string
+  stack: string[]
+  status: string
+  statusTone: 'project' | 'concept' | 'experiment' | 'demo'
+  url: string
+  icon: LucideIcon
 }
 
-// Add verified repository/demo URLs to the optional fields when available.
 export const projects: Project[] = [
   {
     id: 'restaurant-pos',
     title: 'Restaurant POS',
-    eyebrow: 'Operations, simplified.',
-    description:
-      'A Django-based restaurant point-of-sale system for managing tables, food, drinks, orders, employees and receipts.',
-    category: 'Full-Stack',
-    technologies: ['Python', 'Django', 'PostgreSQL', 'JavaScript'],
-    features: [
-      '7 tables',
-      'Food and drinks',
-      'Waiter/admin roles',
-      'Orders',
-      'Receipts',
-      'Weight-based products',
-      'Price per kilogram',
-      'Stock management',
-    ],
-    visual: 'pos',
+    category: 'Business software',
+    filter: 'Backend',
+    description: 'A Django-based point-of-sale project for restaurant operations, including tables, orders, staff roles and receipts.',
+    stack: ['Python', 'Django', 'PostgreSQL'],
     status: 'Project',
+    statusTone: 'project',
+    url: 'https://github.com/Shohruh5679/restoran_pos',
+    icon: Utensils,
   },
   {
-    id: 'sofra-restaurant',
-    title: 'Sofra Restaurant',
-    eyebrow: 'A better seat at the table.',
-    description:
-      'Multilingual restaurant platform with menu browsing, ordering and reservations.',
-    category: 'Full-Stack',
-    technologies: [
-      'Python',
-      'Django',
-      'PostgreSQL',
-      'HTML',
-      'CSS',
-      'JavaScript',
-    ],
-    features: [
-      'Multilingual interface',
-      'Menu browsing',
-      'Ordering',
-      'Reservations',
-    ],
-    visual: 'sofra',
+    id: 'xiva-taxi',
+    title: 'Xiva Taxi',
+    category: 'Mobility platform',
+    filter: 'Mobile',
+    description: 'A taxi-booking product project exploring passenger and driver workflows with a mobile client and backend services.',
+    stack: ['Django', 'Flutter', 'PostgreSQL'],
+    status: 'In development',
+    statusTone: 'concept',
+    url: 'https://github.com/Shohruh5679/taxi_system',
+    icon: CarFront,
+  },
+  {
+    id: 'heritage-voice',
+    title: 'Heritage Voice',
+    category: 'Cultural tourism',
+    filter: 'Mobile',
+    description: 'A mobile audio-guide concept for discovering Khiva heritage sites with multilingual content and interactive tour features.',
+    stack: ['Flutter', 'Dart', 'Supabase'],
     status: 'Project',
+    statusTone: 'project',
+    url: 'https://github.com/Shohruh5679/heritage_voise',
+    icon: MapPinned,
   },
   {
-    id: 'ai-teacher-xorazm',
-    title: 'AI Teacher Xorazm',
-    eyebrow: 'Learning, made personal.',
-    description:
-      'An AI-powered educational concept designed to make learning more personalized and accessible for students.',
-    category: 'AI / ML',
-    technologies: ['AI', 'Python', 'Web Technologies'],
-    features: [
-      'Personalized learning concept',
-      'Accessible education',
-      'AI-assisted student support',
-    ],
-    visual: 'teacher',
-    status: 'Concept',
+    id: 'bilim-lms',
+    title: 'Bilim — LMS & Billing',
+    category: 'Education platform',
+    filter: 'Backend',
+    description: 'An education management project covering student records, attendance, payment tracking and role-based workflows.',
+    stack: ['Django REST', 'Next.js', 'PostgreSQL'],
+    status: 'In development',
+    statusTone: 'concept',
+    url: 'https://github.com/Shohruh5679/LMS_system',
+    icon: GraduationCap,
   },
   {
-    id: 'machine-learning-lab',
-    title: 'Machine Learning Lab',
-    eyebrow: 'Ideas meet experiments.',
-    description:
-      'A collection of machine learning experiments focused on classical ML algorithms and practical datasets.',
-    category: 'AI / ML',
-    technologies: ['Python', 'Scikit-learn', 'Machine Learning'],
-    features: [
-      'KMeans',
-      'DBSCAN',
-      'PCA',
-      'Naive Bayes',
-      'SVM',
-      'KNN',
-      'Random Forest',
-      'CIFAR-10',
-    ],
-    visual: 'lab',
-    status: 'Experiments',
+    id: 'wine-classifier',
+    title: 'Wine Classifier API',
+    category: 'Machine learning',
+    filter: 'AI / ML',
+    description: 'A machine-learning classification project exposed through a FastAPI service for model inference.',
+    stack: ['Python', 'Scikit-learn', 'FastAPI'],
+    status: 'Experiment',
+    statusTone: 'experiment',
+    url: 'https://github.com/Shohruh5679/wine-classifier-fastapi',
+    icon: BrainCircuit,
   },
   {
-    id: 'telegram-web-apps',
-    title: 'Telegram Web Apps',
-    eyebrow: 'Small apps. Big possibilities.',
-    description:
-      'Telegram bots and Web Apps built using Python and modern APIs.',
-    category: 'Telegram',
-    technologies: ['Python', 'aiogram', 'Telegram API', 'HTML', 'JavaScript'],
-    features: [
-      'Telegram bots',
-      'Web Apps',
-      'Python integrations',
-      'Modern API workflows',
-    ],
-    visual: 'telegram',
+    id: 'xiva-bron',
+    title: 'Xiva Bron',
+    category: 'Booking interface',
+    filter: 'Backend',
+    description: 'A frontend demonstration for discovering local places and exploring a booking-style user experience.',
+    stack: ['HTML', 'CSS', 'JavaScript'],
+    status: 'Frontend demo',
+    statusTone: 'demo',
+    url: 'https://github.com/Shohruh5679/booking_system',
+    icon: Building2,
+  },
+  {
+    id: 'telegram-bots',
+    title: 'Telegram Bot Projects',
+    category: 'Automation',
+    filter: 'Telegram',
+    description: 'A collection of Telegram bot experiments for utilities, information access and conversational workflows.',
+    stack: ['Python', 'aiogram', 'Telegram API'],
+    status: 'Collection',
+    statusTone: 'project',
+    url: 'https://github.com/Shohruh5679',
+    icon: Bot,
+  },
+  {
+    id: 'weather-bot',
+    title: 'Weather Bot',
+    category: 'Telegram automation',
+    filter: 'Telegram',
+    description: 'A Telegram bot repository focused on delivering weather information through a chat interface.',
+    stack: ['Python', 'Telegram Bot API'],
     status: 'Project',
+    statusTone: 'project',
+    url: 'https://github.com/Shohruh5679/ob-havo-bot',
+    icon: CloudSun,
+  },
+]
+
+export const services = [
+  {
+    code: '01 / AUTOMATION',
+    title: 'Telegram Bots',
+    description: 'Bots that help businesses receive requests and organize simple workflows.',
+    price: '300,000 UZS',
+    icon: Bot,
+    features: ['Order and request flows', 'Admin notifications', 'Basic data storage'],
   },
   {
-    id: 'ai-business-solutions',
-    title: 'AI Business Solutions',
-    eyebrow: 'Intelligence with purpose.',
-    description:
-      'Exploring practical AI concepts for everyday business challenges, from forecasting to automation.',
-    category: 'AI / ML',
-    technologies: ['AI', 'Python', 'Machine Learning'],
-    features: [
-      'AI Sales Predictor',
-      'AI Finance Assistant',
-      'Smart Pricing AI',
-      'Smart Inventory',
-      'AI Customer Support',
-      'OCR Automation',
-      'Review Analysis',
-      'Computer Vision',
-      'Fake Product Detection',
-    ],
-    visual: 'business',
-    status: 'Concept',
+    code: '02 / WEB',
+    title: 'Business Websites',
+    description: 'Responsive landing pages and small business websites with clear calls to action.',
+    price: '400,000 UZS',
+    icon: Globe2,
+    features: ['Mobile-friendly layout', 'Business information', 'Contact links'],
+  },
+  {
+    code: '03 / BACKEND',
+    title: 'Python Backend & API',
+    description: 'Backend foundations and API endpoints for web and mobile applications.',
+    price: '500,000 UZS',
+    icon: BriefcaseBusiness,
+    features: ['Django or FastAPI', 'REST API endpoints', 'Database integration'],
+  },
+  {
+    code: '04 / AI',
+    title: 'AI API Integration',
+    description: 'Connect an existing AI provider to a website, bot or internal workflow.',
+    price: '500,000 UZS',
+    icon: BrainCircuit,
+    features: ['AI API connection', 'Prompt and response flow', 'Basic error handling'],
+  },
+  {
+    code: '05 / DEPLOY',
+    title: 'Deployment & Setup',
+    description: 'Help prepare a small application for hosting and configure its environment.',
+    price: '150,000 UZS',
+    icon: Layers3,
+    features: ['Environment configuration', 'Basic hosting setup', 'Deployment checks'],
   },
 ]
