@@ -207,7 +207,7 @@ function App() {
                 )
               })}
             </div>
-            <p className="pricing-note">Prices are introductory estimates in UZS, not fixed quotes. Scope, timeline and payment terms are agreed before work begins.</p>
+            <p className="pricing-note">Starting prices cover a basic scope in UZS. Hosting, domain and paid API fees are separate. The final quote depends on features and timeline.</p>
           </div>
         </section>
 
