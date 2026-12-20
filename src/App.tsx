@@ -71,14 +71,7 @@ function ProjectCard({ project, index, language }: { project: Project; index: nu
   const labels = messages[language].projects
   return (
     <article className="project-card">
-      {project.image && caseStudy?.imageAlt ? (
-        <figure className={`project-preview${project.image.variant === 'portrait' ? ' project-preview-portrait' : ''}`}>
-          <a href={project.image.src} target="_blank" rel="noreferrer" aria-label={caseStudy.imageAlt}>
-            <img src={project.image.src} alt={caseStudy.imageAlt} loading="lazy" decoding="async" />
-          </a>
-          <figcaption>{caseStudy.imageCaption}</figcaption>
-        </figure>
-      ) : <ProjectArtwork project={project} category={translated?.category ?? project.category} index={index} />}
+      <ProjectArtwork project={project} category={translated?.category ?? project.category} index={index} />
       <div className="project-content">
         <div className="project-meta">
           <span>{translated?.category ?? project.category}</span>

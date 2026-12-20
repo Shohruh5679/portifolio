@@ -15,7 +15,6 @@ export type Project = {
   statusTone: 'project' | 'concept' | 'experiment' | 'demo'
   url: string
   demoUrl?: string
-  image?: { src: string; variant?: 'portrait' }
   icon: LucideIcon
 }
 
@@ -54,7 +53,6 @@ export const projects: Project[] = [
     status: 'Project',
     statusTone: 'project',
     url: 'https://github.com/Shohruh5679/heritage_voise',
-    image: { src: './projects/heritage-admin-preview.png', variant: 'portrait' },
     icon: MapPinned,
   },
   {
@@ -92,7 +90,6 @@ export const projects: Project[] = [
     statusTone: 'demo',
     url: 'https://github.com/Shohruh5679/booking_system',
     demoUrl: './demos/xiva-bron/index.html',
-    image: { src: './projects/xiva-bron.webp' },
     icon: Building2,
   },
   {

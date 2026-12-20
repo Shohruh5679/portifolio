@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-test('verified project images, case studies and the Xiva Bron demo are available', async ({ page, request }) => {
+test('project artwork, case studies and the Xiva Bron demo are available', async ({ page, request }) => {
   await page.goto('/')
   await page.evaluate(() => localStorage.setItem('portfolio-language', 'en'))
   await page.reload()
@@ -8,12 +8,9 @@ test('verified project images, case studies and the Xiva Bron demo are available
   const heritage = page.locator('.project-card').filter({ hasText: 'Heritage Voice' })
   const booking = page.locator('.project-card').filter({ hasText: 'Xiva Bron' })
   for (const card of [heritage, booking]) {
-    const image = card.locator('.project-preview img')
-    await image.scrollIntoViewIfNeeded()
-    await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBeGreaterThan(0)
+    await expect(card.locator('.project-art')).toBeVisible()
+    await expect(card.locator('.project-preview')).toHaveCount(0)
   }
-
-  await expect(heritage.locator('figcaption')).toContainText('admin preview')
   await booking.getByText('Read case study').click()
   await expect(booking.locator('.case-study')).toContainText('Reservations stay on that device')
   await page.getByRole('button', { name: 'Frontend', exact: true }).click()

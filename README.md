@@ -25,7 +25,7 @@ On Windows, if PowerShell blocks `npm.ps1`, use `npm.cmd install` and `npm.cmd r
 - `src/data/journey.ts`: timeline entries and ambitions.
 - `src/styles.css`: design tokens, component styles and responsive layouts.
 
-Project cards use CSS artwork unless a verified screenshot exists. `Xiva Bron` shows a screenshot captured from its local demo and includes the original static demo under `public/demos/xiva-bron/`. Its browser-only reservations are not sent to venues. `Heritage Voice` shows the repository's development admin preview, labeled accordingly. Short case studies for Restaurant POS, Heritage Voice and Xiva Bron are in `src/data/caseStudies.ts`; copy is available in English, Uzbek and Russian. Other project screenshots can be added to `public/projects/` when supplied and verified.
+Project cards use CSS artwork. `Xiva Bron` includes its original static demo under `public/demos/xiva-bron/`; its browser-only reservations are not sent to venues. Short case studies for Restaurant POS, Heritage Voice and Xiva Bron are in `src/data/caseStudies.ts`; copy is available in English, Uzbek and Russian.
 
 The contact form validates inputs locally and shows a demo notification. It does not send, store or transmit messages. Visitors can contact Shohruh through the provided social links.
 
