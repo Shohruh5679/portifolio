@@ -5,6 +5,7 @@ import {
   Menu, Send, Server, Sparkles, X, Zap, BrainCircuit, Smartphone
 } from 'lucide-react'
 import { projects, services, type Project } from './data/projects'
+import { caseStudies } from './data/caseStudies'
 import { formatPrice, messages, projectTranslations, serviceTranslations, type Language } from './i18n'
 
 const profile = {
@@ -17,7 +18,7 @@ const profile = {
 
 const navHrefs = ['#home', '#projects', '#services', '#about', '#contact']
 const languages: Language[] = ['en', 'uz', 'ru']
-const filters = ['All', 'Backend', 'Mobile', 'AI / ML', 'Telegram'] as const
+const filters = ['All', 'Backend', 'Frontend', 'Mobile', 'AI / ML', 'Telegram'] as const
 type Filter = typeof filters[number]
 
 function initialLanguage(): Language {
@@ -66,9 +67,18 @@ function ProjectArtwork({ project, category, index }: { project: Project; catego
 
 function ProjectCard({ project, index, language }: { project: Project; index: number; language: Language }) {
   const translated = language === 'en' ? undefined : projectTranslations[language][project.id]
+  const caseStudy = caseStudies[project.id]?.[language]
+  const labels = messages[language].projects
   return (
     <article className="project-card">
-      <ProjectArtwork project={project} category={translated?.category ?? project.category} index={index} />
+      {project.image && caseStudy?.imageAlt ? (
+        <figure className={`project-preview${project.image.variant === 'portrait' ? ' project-preview-portrait' : ''}`}>
+          <a href={project.image.src} target="_blank" rel="noreferrer" aria-label={caseStudy.imageAlt}>
+            <img src={project.image.src} alt={caseStudy.imageAlt} loading="lazy" decoding="async" />
+          </a>
+          <figcaption>{caseStudy.imageCaption}</figcaption>
+        </figure>
+      ) : <ProjectArtwork project={project} category={translated?.category ?? project.category} index={index} />}
       <div className="project-content">
         <div className="project-meta">
           <span>{translated?.category ?? project.category}</span>
@@ -79,9 +89,22 @@ function ProjectCard({ project, index, language }: { project: Project; index: nu
         <div className="tag-list">
           {project.stack.map((item) => <span key={item}>{item}</span>)}
         </div>
-        <a className="text-link" href={project.url} target="_blank" rel="noreferrer">
-          {messages[language].projects.repository} <ArrowUpRight size={15} />
-        </a>
+        <div className="project-links">
+          {project.demoUrl && <a className="text-link" href={project.demoUrl} target="_blank" rel="noreferrer">{labels.demo} <ArrowUpRight size={15} /></a>}
+          <a className="text-link" href={project.url} target="_blank" rel="noreferrer">
+            {labels.repository} <ArrowUpRight size={15} />
+          </a>
+        </div>
+        {caseStudy && (
+          <details className="case-study">
+            <summary>{labels.caseStudy}</summary>
+            <dl>
+              <div><dt>{labels.challenge}</dt><dd>{caseStudy.challenge}</dd></div>
+              <div><dt>{labels.role}</dt><dd>{caseStudy.role}</dd></div>
+              <div><dt>{labels.result}</dt><dd>{caseStudy.result}</dd></div>
+            </dl>
+          </details>
+        )}
       </div>
     </article>
   )

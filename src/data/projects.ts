@@ -8,12 +8,14 @@ export type Project = {
   id: string
   title: string
   category: string
-  filter: 'Backend' | 'Mobile' | 'AI / ML' | 'Telegram'
+  filter: 'Backend' | 'Frontend' | 'Mobile' | 'AI / ML' | 'Telegram'
   description: string
   stack: string[]
   status: string
   statusTone: 'project' | 'concept' | 'experiment' | 'demo'
   url: string
+  demoUrl?: string
+  image?: { src: string; variant?: 'portrait' }
   icon: LucideIcon
 }
 
@@ -52,6 +54,7 @@ export const projects: Project[] = [
     status: 'Project',
     statusTone: 'project',
     url: 'https://github.com/Shohruh5679/heritage_voise',
+    image: { src: './projects/heritage-admin-preview.png', variant: 'portrait' },
     icon: MapPinned,
   },
   {
@@ -82,12 +85,14 @@ export const projects: Project[] = [
     id: 'xiva-bron',
     title: 'Xiva Bron',
     category: 'Booking interface',
-    filter: 'Backend',
+    filter: 'Frontend',
     description: 'A frontend demonstration for discovering local places and exploring a booking-style user experience.',
     stack: ['HTML', 'CSS', 'JavaScript'],
     status: 'Frontend demo',
     statusTone: 'demo',
     url: 'https://github.com/Shohruh5679/booking_system',
+    demoUrl: './demos/xiva-bron/index.html',
+    image: { src: './projects/xiva-bron.webp' },
     icon: Building2,
   },
   {

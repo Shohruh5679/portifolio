@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173d3b">
+  <meta name="description" content="Xiva Bron demo hisobiga kirish sahifasi.">
+  <title>Kirish — Xiva Bron</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="auth.js" defer></script>
+  <script src="login.js" defer></script>
+</head>
+<body class="login-page">
+  <header class="login-header container"><a class="brand" href="index.html"><span class="brand-mark">X<span>✦</span></span><span class="brand-copy"><strong>Xiva Bron</strong><small>SHAHRINGIZDAGI MASKANLAR</small></span></a><a class="login-back" href="index.html">← Bosh sahifaga qaytish</a></header>
+  <main class="login-shell container">
+    <section class="login-visual" aria-label="Xiva manzarasi"><div class="login-visual-shade"></div><div class="login-visual-content"><span class="section-mini">XIVA SIZNI KUTMOQDA</span><h1>Yaxshi dam olish <em>shu yerdan boshlanadi.</em></h1><p>Sevimli maskanlaringiz va demo bronlaringiz bir joyda.</p><span class="login-visual-tag">✦ &nbsp; Xiva bo‘ylab kashf eting</span></div></section>
+    <section class="login-panel" aria-labelledby="loginTitle"><div class="login-panel-inner"><span class="login-pill">✧ &nbsp; DEMO HISOB</span><h2 id="loginTitle">Xush kelibsiz!</h2><p class="login-lead">Demo bronlarni ko‘rish va yangi so‘rov yaratish uchun hisobingizga kiring.</p><form id="loginForm"><label>Elektron pochta<input type="email" id="loginEmail" name="email" autocomplete="username" required placeholder="demo@xiva.uz"></label><label>Parol<span class="password-wrap"><input type="password" id="loginPassword" name="password" autocomplete="current-password" required placeholder="Parolni kiriting"><button type="button" id="togglePassword" aria-label="Parolni ko‘rsatish">Ko‘rsatish</button></span></label><p id="loginError" class="login-error" role="alert" hidden></p><button class="button-primary login-submit" type="submit">Hisobga kirish</button></form><p class="auth-switch">Hisobingiz yo‘qmi? <a id="registerLink" href="register.html">Ro‘yxatdan o‘ting</a></p><div class="demo-credentials"><strong>Sinov uchun kirish ma’lumotlari</strong><span>Email: <code>demo@xiva.uz</code></span><span>Parol: <code>Demo1234</code></span><button type="button" id="fillDemo">Ma’lumotlarni to‘ldirish</button></div><p class="login-fineprint">Bu faqat brauzer ichidagi demo hisob. Haqiqiy xavfsiz autentifikatsiya tizimi ulanmagan.</p></div></section>
+  </main>
+  <footer class="login-footer container">© 2026 Xiva Bron · Demo loyiha <span>Mehr bilan Xiva uchun yaratilgan</span></footer>
+</body>
+</html>

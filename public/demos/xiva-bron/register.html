@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173d3b">
+  <meta name="description" content="Xiva Bron uchun demo hisob yaratish sahifasi.">
+  <title>Ro‘yxatdan o‘tish — Xiva Bron</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="auth.js" defer></script>
+  <script src="register.js" defer></script>
+</head>
+<body class="login-page">
+  <header class="login-header container"><a class="brand" href="index.html"><span class="brand-mark">X<span>✦</span></span><span class="brand-copy"><strong>Xiva Bron</strong><small>SHAHRINGIZDAGI MASKANLAR</small></span></a><a class="login-back" href="index.html">← Bosh sahifaga qaytish</a></header>
+  <main class="login-shell container">
+    <section class="login-visual" aria-label="Xiva manzarasi"><div class="login-visual-shade"></div><div class="login-visual-content"><span class="section-mini">XIVA SIZNI KUTMOQDA</span><h1>O‘z joyingizni <em>birga topamiz.</em></h1><p>Yangi demo hisob yarating va tanlagan maskaningizga so‘rov qoldiring.</p><span class="login-visual-tag">✦ &nbsp; Xiva bo‘ylab kashf eting</span></div></section>
+    <section class="login-panel" aria-labelledby="registerTitle"><div class="login-panel-inner"><span class="login-pill">✧ &nbsp; YANGI DEMO HISOB</span><h2 id="registerTitle">Ro‘yxatdan o‘tish</h2><p class="login-lead">Hisobingiz faqat shu brauzerda saqlanadi. Haqiqiy parolingizni ishlatmang.</p><form id="registerForm"><label>Ismingiz<input type="text" id="registerName" name="name" autocomplete="name" minlength="2" maxlength="60" required placeholder="Ismingiz"></label><label>Elektron pochta<input type="email" id="registerEmail" name="email" autocomplete="email" required placeholder="siz@example.com"></label><label>Parol<input type="password" id="registerPassword" name="password" autocomplete="new-password" minlength="8" maxlength="72" required placeholder="Kamida 8 ta belgi"></label><label>Parolni takrorlang<input type="password" id="registerConfirm" name="confirm" autocomplete="new-password" required placeholder="Parolni qayta kiriting"></label><p id="registerError" class="login-error" role="alert" hidden></p><button class="button-primary login-submit" type="submit">Demo hisob yaratish</button></form><p class="auth-switch">Hisobingiz bormi? <a id="loginLink" href="login.html">Kirish</a></p><p class="login-fineprint">Ro‘yxatdan o‘tish demo uchun: email tasdiqlanmaydi va hisob boshqa qurilmada ishlamaydi.</p></div></section>
+  </main>
+  <footer class="login-footer container">© 2026 Xiva Bron · Demo loyiha <span>Mehr bilan Xiva uchun yaratilgan</span></footer>
+</body>
+</html>
