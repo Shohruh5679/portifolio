@@ -101,6 +101,20 @@ function App() {
     try { localStorage.setItem('portfolio-language', language) } catch { /* Keep the current selection for this visit. */ }
   }, [language, t])
 
+  useEffect(() => {
+    const visual = document.querySelector<HTMLElement>('.hero-visual')
+    if (!visual) return
+    if (!('IntersectionObserver' in window)) {
+      visual.dataset.motion = 'running'
+      return
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      visual.dataset.motion = entry.isIntersecting ? 'running' : 'paused'
+    })
+    observer.observe(visual)
+    return () => observer.disconnect()
+  }, [])
+
   const visibleProjects = useMemo(
     () => filter === 'All' ? projects : projects.filter((project) => project.filter === filter),
     [filter],
@@ -171,7 +185,7 @@ function App() {
                 <span><Globe2 size={16} /> {t.location}</span>
               </div>
             </div>
-            <div className="hero-visual" aria-label={t.hero.illustration}>
+            <div className="hero-visual" aria-label={t.hero.illustration} data-motion="paused">
               <div className="visual-glow" />
               <div className="code-window">
                 <div className="window-bar"><div><i /><i /><i /></div><span>developer.py</span><span className="window-lock">●</span></div>
