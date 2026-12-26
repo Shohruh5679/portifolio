@@ -241,24 +241,26 @@ type ServiceTranslation = { code: string; title: string; description: string; fe
 
 export const projectTranslations: Record<'uz' | 'ru', Record<string, ProjectTranslation>> = {
   uz: {
-    'restaurant-pos': { category: 'Biznes dasturi', description: 'Restoran ishlari uchun Django asosidagi POS loyihasi: stollar, buyurtmalar, xodimlar rollari va cheklar.', status: 'Loyiha' },
-    'xiva-taxi': { category: 'Transport platformasi', description: 'Yo‘lovchi va haydovchi jarayonlarini mobil ilova hamda backend orqali o‘rganayotgan taksi buyurtma loyihasi.', status: 'Ishlab chiqilmoqda' },
-    'heritage-voice': { category: 'Madaniy turizm', description: 'Xiva obidalarini ko‘p tilli audio hikoyalar va interaktiv sayohat orqali tanishtiruvchi mobil ilova g‘oyasi.', status: 'Loyiha' },
+    'restaurant-pos': { category: 'Biznes dasturi', description: 'Restoran ishlari uchun Django asosidagi POS loyihasi: stollar, buyurtmalar, xodimlar rollari va cheklar.', status: 'Ishlab chiqilmoqda' },
+    'xiva-taxi': { category: 'Transport platformasi', description: 'Tarif, haydovchi taqsimoti, safar holatlari va GPS/WebSocket yangilanishlariga ega lokal taksi MVP.', status: 'Ishlab chiqilmoqda' },
+    'heritage-voice': { category: 'Madaniy turizm', description: 'Ko‘p tilli obidalar katalogi, qurilma TTS’i, QR, ekskursiyalar va lokal tinglash tarixiga ega Xiva piloti.', status: 'Ishlab chiqilmoqda' },
     'bilim-lms': { category: 'Ta’lim platformasi', description: 'O‘quvchilar, davomat, to‘lovlar va rollarga asoslangan ish jarayonlarini boshqaruvchi ta’lim loyihasi.', status: 'Ishlab chiqilmoqda' },
+    'karvonboshi': { category: 'Logistika platformasi', description: 'Yuk va transport e’lonlari, kompaniya a’zoligi, bitim holatlari va yopiq verifikatsiya hujjatlariga ega Django MVP.', status: 'Ishlab chiqilmoqda' },
     'wine-classifier': { category: 'Mashinaviy o‘rganish', description: 'O‘rgatilgan model orqali tasniflash natijasini FastAPI xizmati bilan taqdim etuvchi loyiha.', status: 'Tajriba' },
     'xiva-bron': { category: 'Bronlash interfeysi', description: 'Mahalliy joylarni topish va bronlash tajribasini ko‘rsatuvchi frontend namuna.', status: 'Frontend namuna' },
     'telegram-bots': { title: 'Telegram bot loyihalari', category: 'Avtomatlashtirish', description: 'Foydali vositalar, ma’lumot olish va muloqot jarayonlari uchun Telegram bot tajribalari.', status: 'To‘plam' },
-    'weather-bot': { title: 'Ob-havo boti', category: 'Telegram avtomatlashtirish', description: 'Ob-havo ma’lumotlarini suhbat oynasida yetkazuvchi Telegram bot repozitoriysi.', status: 'Loyiha' },
+    'weather-bot': { title: 'Ob-havo boti', category: 'Telegram avtomatlashtirish', description: 'Ob-havo ma’lumotlarini suhbat oynasida yetkazuvchi Telegram bot repozitoriysi.', status: 'Tajriba' },
   },
   ru: {
-    'restaurant-pos': { category: 'Программа для бизнеса', description: 'POS-проект на Django для ресторана: столы, заказы, роли сотрудников и чеки.', status: 'Проект' },
-    'xiva-taxi': { category: 'Транспортная платформа', description: 'Проект заказа такси с мобильным клиентом и backend-сервисами для пассажиров и водителей.', status: 'В разработке' },
-    'heritage-voice': { category: 'Культурный туризм', description: 'Концепция мобильного аудиогида по памятникам Хивы с многоязычным контентом и интерактивными маршрутами.', status: 'Проект' },
+    'restaurant-pos': { category: 'Программа для бизнеса', description: 'POS-проект на Django для ресторана: столы, заказы, роли сотрудников и чеки.', status: 'В разработке' },
+    'xiva-taxi': { category: 'Транспортная платформа', description: 'Локальный MVP такси с тарифами, назначением водителей, состояниями поездки и обновлениями GPS/WebSocket.', status: 'В разработке' },
+    'heritage-voice': { category: 'Культурный туризм', description: 'Пилот по Хиве с многоязычным каталогом, TTS устройства, QR, экскурсиями и локальной историей прослушивания.', status: 'В разработке' },
     'bilim-lms': { category: 'Образовательная платформа', description: 'Проект управления учениками, посещаемостью, оплатой и рабочими процессами по ролям.', status: 'В разработке' },
+    'karvonboshi': { category: 'Логистическая платформа', description: 'MVP на Django с объявлениями грузов и транспорта, участием компаний, состояниями сделок и приватными документами.', status: 'В разработке' },
     'wine-classifier': { category: 'Машинное обучение', description: 'Проект классификации с обученной моделью и сервисом FastAPI для получения результатов.', status: 'Эксперимент' },
     'xiva-bron': { category: 'Интерфейс бронирования', description: 'Демонстрация интерфейса для поиска мест и знакомства со сценарием бронирования.', status: 'Демо frontend' },
     'telegram-bots': { title: 'Проекты Telegram-ботов', category: 'Автоматизация', description: 'Подборка экспериментов с Telegram-ботами для полезных задач, информации и диалоговых сценариев.', status: 'Подборка' },
-    'weather-bot': { title: 'Бот погоды', category: 'Автоматизация Telegram', description: 'Репозиторий Telegram-бота, который показывает погоду прямо в чате.', status: 'Проект' },
+    'weather-bot': { title: 'Бот погоды', category: 'Автоматизация Telegram', description: 'Репозиторий Telegram-бота, который показывает погоду прямо в чате.', status: 'Эксперимент' },
   },
 }
 

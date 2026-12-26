@@ -7,6 +7,7 @@ import {
 import { projects, services, type Project } from './data/projects'
 import { caseStudies } from './data/caseStudies'
 import { formatPrice, messages, projectTranslations, serviceTranslations, type Language } from './i18n'
+import WinterEffects from './components/WinterEffects'
 
 const profile = {
   name: 'Shohruh Yovbosarov',
@@ -34,7 +35,7 @@ const skills = [
   { title: 'Programming', icon: Code2, items: ['Python', 'JavaScript', 'TypeScript', 'SQL', 'HTML', 'CSS'] },
   { title: 'Backend & Data', icon: Server, items: ['Django', 'Django REST Framework', 'FastAPI', 'PostgreSQL', 'REST API', 'Redis'] },
   { title: 'Mobile & Tools', icon: Smartphone, items: ['Flutter', 'Dart', 'Git', 'GitHub', 'Docker', 'Supabase'] },
-  { title: 'AI / Machine Learning', icon: BrainCircuit, items: ['Scikit-learn', 'KMeans', 'DBSCAN', 'PCA', 'SVM', 'Random Forest'] },
+  { title: 'AI / Machine Learning', icon: BrainCircuit, items: ['Scikit-learn', 'Pandas', 'NumPy', 'Random Forest', 'Naive Bayes', 'Model inference'] },
 ]
 
 function SectionTitle({ eyebrow, title, description }: { eyebrow: string; title: string; description?: string }) {
@@ -150,6 +151,7 @@ function App() {
 
   return (
     <div className="site-shell">
+      <WinterEffects language={language} />
       <header className="header">
         <div className="container nav-wrap">
           <a className="brand" href="#home" aria-label={`${profile.name}: ${t.nav[0]}`}>

@@ -1,0 +1,154 @@
+/* Winter palette shared with the GitHub profile: navy, ice blue, soft white. */
+:root {
+  --bg: #091528;
+  --panel: #0e2037;
+  --panel-2: #132c45;
+  --line: rgba(156, 207, 235, 0.19);
+  --muted: #9fb6cb;
+  --text: #eff8ff;
+  --blue: #a0d8f5;
+  --cyan: #9cdcf2;
+  color: var(--text);
+  background: var(--bg);
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 80% 5%, #173a55 0, transparent 42%), var(--bg);
+}
+
+.header {
+  background: linear-gradient(180deg, #091528f5, #0c1c30e8);
+  border-bottom-color: #8ec6e426;
+}
+
+.hero {
+  background: radial-gradient(ellipse at 82% 28%, #23617a2b, transparent 55%);
+}
+
+.hero:before {
+  background: radial-gradient(circle, #7cc8ed18, transparent 68%);
+}
+.hero h1 span,
+.contact-content h2 span {
+  color: #b8e6f8;
+}
+.availability {
+  color: #c0e8f7;
+  background: #73b5d413;
+  border-color: #9cdcf238;
+}
+.pulse-dot,
+.tiny-green {
+  background: #b8e6f8;
+  box-shadow: 0 0 12px #9cdcf266;
+}
+.button-primary,
+.nav-cta,
+.nav-mobile-cta {
+  background: #bce7f8;
+  color: #102234;
+}
+.language-switcher button[aria-pressed='true'] {
+  background: #bce7f8;
+  color: #102234;
+}
+.projects-section,
+.about-section {
+  background: transparent;
+}
+.services-section,
+.skills-section {
+  background: #0c1d30;
+}
+.project-card,
+.skill-card,
+.fact-card,
+.service-card {
+  background: linear-gradient(145deg, #122b43, #0c1c30);
+  border-color: #8ec6e426;
+}
+.project-card:hover,
+.service-card:hover {
+  border-color: #a0d8f566;
+}
+.art-0,
+.art-1,
+.art-2,
+.art-3,
+.art-4 {
+  background:
+    radial-gradient(ellipse at 55% 40%, #367b9d55, transparent 64%),
+    linear-gradient(130deg, #16364e, #0b1b30);
+}
+.art-icon {
+  color: #d0edfb;
+  border-color: #a0d8f555;
+  background: #a0d8f510;
+}
+.contact-panel {
+  background: linear-gradient(125deg, #163c55, #0d2136 65%, #15314b);
+  border-color: #8ec6e43b;
+}
+.footer {
+  background: #071221;
+}
+.case-study summary {
+  min-height: 32px;
+}
+
+.winter-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+.winter-snow[hidden] {
+  display: none;
+}
+.winter-toggle {
+  position: fixed;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid #85bcd64d;
+  border-radius: 24px;
+  color: #d1edfb;
+  background: #0c2038ed;
+  box-shadow: 0 5px 24px #030b1633;
+  font-size: 11px;
+}
+.winter-toggle:hover:not(:disabled) {
+  background: #173b55;
+  border-color: #a0d8f5aa;
+}
+.winter-toggle:focus-visible {
+  outline: 2px solid #c8efff;
+  outline-offset: 4px;
+}
+.winter-toggle:disabled {
+  opacity: 0.75;
+  cursor: default;
+}
+
+@media (max-width: 700px) {
+  .winter-toggle {
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    padding: 10px 12px;
+    font-size: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .winter-snow {
+    display: none;
+  }
+}

@@ -8,7 +8,7 @@ The live portfolio and bundled venue demo are reachable. The venue demo stores r
 
 A responsive, static portfolio built with React, TypeScript, Vite, Tailwind CSS and Lucide React. All portfolio content is local frontend data. No backend, API calls, authentication or database.
 
-The Cinematic AI design uses a brighter midnight-blue palette and a locally generated Three.js chrome torus. The 3D scene loads separately from the main page and includes pointer response, slow rotation, orbiting particles and scroll-driven scaling. Rendering pauses offscreen or in a hidden tab; mobile devices use fewer strands and particles and a capped pixel ratio. Reduced-motion preferences stop animation, and an SVG illustration is shown if WebGL is unavailable. Cards have pointer lighting and subtle tilt, hero buttons have magnetic motion, and a slim bar tracks scroll progress.
+The current interface uses a navy and ice-blue winter palette, local CSS project artwork, and a subtle canvas snowfall layer. Snow can be stopped with a persistent toggle, respects reduced-motion preferences, and pauses in a hidden tab. Links and controls remain clickable through the decorative layer. Project notes describe purpose, implementation and current scope in English, Uzbek and Russian.
 
 ## Run locally
 
@@ -33,7 +33,7 @@ On Windows, if PowerShell blocks `npm.ps1`, use `npm.cmd install` and `npm.cmd r
 
 Project cards use CSS artwork. `Xiva Bron` includes its original static demo under `public/demos/xiva-bron/`; its browser-only reservations are not sent to venues. Short case studies for Restaurant POS, Heritage Voice and Xiva Bron are in `src/data/caseStudies.ts`; copy is available in English, Uzbek and Russian.
 
-The contact form validates inputs locally and shows a demo notification. It does not send, store or transmit messages. Visitors can contact Shohruh through the provided social links.
+The current contact section links to Telegram and email and provides an email-copy button. It sends no form submissions. Visitors can use the social and contact links directly.
 
 ## Production build
 
@@ -52,13 +52,28 @@ npm run preview
 
 ```sh
 npx playwright install chromium
-npm run test:e2e
+npx playwright test tests/winter.spec.ts tests/localization.spec.ts tests/project-evidence.spec.ts
 ```
 
-Playwright starts a local Vite dev server and checks project filtering, project modal keyboard behavior, the demo form, mobile navigation, reduced motion and responsive overflow. Axe checks the page and project dialog for WCAG A/AA accessibility issues on desktop and mobile. Automated checks complement manual screenshot review; they do not prove complete accessibility compliance.
+Playwright starts a local Vite dev server and checks project filtering, expandable project notes, the original Xiva Bron demo, language switching, snowfall controls, reduced motion and responsive overflow. Axe checks the winter control on desktop and mobile. These targeted automated checks do not establish complete accessibility compliance.
 
 Run `npm run format` to format the editable source files with Prettier.
 
 ## Contributing
 
 For a correction or improvement, describe the affected section in an issue and keep content changes separate from visual changes. Verify project claims against the linked source, run `npm run build` and the browser checks above, and include real screenshots when changing the UI. Do not add credentials or unsupported experience claims.
+
+## Winter profile alignment
+
+The current `src/App.tsx` entry point uses the navy and ice-blue palette shared with the [GitHub profile](https://github.com/Shohruh5679). Project cards have short, expandable notes in English, Uzbek and Russian, with implemented features and current limitations stated separately.
+
+`src/components/WinterEffects.tsx` draws subtle snowfall across the viewport. The canvas ignores pointer input, so project filters and links remain usable. The fixed snow button toggles the effect and saves that preference locally. A system reduced-motion preference overrides an earlier opt-in. Rendering stops in a hidden tab; smaller or lower-powered devices use fewer particles. `src/winter.css` contains the theme and control styling. No screenshot assets or extra animation dependency are required.
+
+Validation for the current winter interface:
+
+```sh
+npm run build
+npx playwright test tests/winter.spec.ts tests/localization.spec.ts tests/project-evidence.spec.ts
+```
+
+Some older cinematic test files target an earlier interface. The commands above cover the current entry point, project evidence, language switching, snowfall controls, reduced motion and responsive layout.
